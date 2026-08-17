@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cadastro</title>
+
+    <link rel="stylesheet" href="../CSS/style.css">
+</head>
+
+<body>
+
+<main class="container-login">
+
+<section class="login-box">
+
+    <h1>Cadastrar</h1>
+
+
+    <div class="tipo-cadastro">
+
+        <label>
+            <input type="radio" name="tipoUsuario" value="usuario" checked>
+            Usuário
+        </label>
+
+
+        <label>
+            <input type="radio" name="tipoUsuario" value="adm">
+            Administrador
+        </label>
+
+    </div>
+
+
+
+    <!-- Campo que aparece ao escolher ADM -->
+    <div id="verificacaoAdm" style="display:none;">
+
+        <h3>Verificação de administrador</h3>
+
+        <input 
+            type="password" 
+            id="codigoAdm"
+            placeholder="Código de administrador"
+        >
+
+        <button type="button" id="confirmarCodigo">
+            Confirmar código
+        </button>
+
+        <p id="mensagemCodigo"></p>
+
+    </div>
+
+
+
+    <!-- Formulário de cadastro -->
+    <form id="formCadastro">
+
+        <input type="text" placeholder="Nome completo" required>
+
+        <input type="email" placeholder="E-mail" required>
+
+        <input type="password" placeholder="Senha" required>
+
+        <input type="password" placeholder="Confirmar senha" required>
+
+
+        <button type="submit">
+            Criar conta
+        </button>
+
+    </form>
+
+
+    <a href="login.html">
+        Já tenho uma conta
+    </a>
+
+
+</section>
+
+</main>
+
+
+<script src="../JavaScript/cadastro.js"></script>
+
+</body>
+
+</html>

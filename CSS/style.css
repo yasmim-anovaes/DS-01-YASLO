@@ -1,0 +1,201 @@
+html{
+    scroll-behavior: smooth;
+}
+
+header{
+    margin: 0;
+    display: flex;
+    padding: 20px 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    box-sizing: border-box;
+    height: 80px;
+}
+
+#navegadorFooter ul{
+    
+    list-style: none;
+    gap: 30px;
+}
+
+#navegadorPrincipal ul{
+    position: fixed;
+    top: 0;
+    left: 0;
+
+    width: 100%;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    list-style: none;
+    gap: 30px;
+
+    margin: 0;
+    padding: 20px;
+}
+
+section{
+    scroll-margin-top: 90px;
+    flex-direction: column;
+    text-align: center;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+#inicio{
+    justify-content: flex-start;
+    justify-content: center;
+    justify-content: flex-end;
+}
+
+/*Formulário Contato*/
+
+#contato{
+    padding: 80px;
+    text-align: center;
+}
+
+#formContato{
+    max-width: 500px;
+    margin: auto;
+
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+#formContato input, 
+#fromContato textarea{
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    font-size: 16px;
+}
+
+#formContato button{
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+/* Página Login */
+
+/* Página de Login */
+
+.container-login {
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+
+.login-box {
+    width: 350px;
+    padding: 40px;
+    text-align: center;
+}
+
+
+.login-box h1 {
+    margin-bottom: 30px;
+}
+
+
+.login-box form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+
+.login-box input {
+    padding: 12px;
+    font-size: 16px;
+    border: 1px solid;
+    border-radius: 8px;
+}
+
+
+.login-box button {
+    padding: 12px;
+    font-size: 16px;
+    cursor: pointer;
+    border: 1px solid;
+    border-radius: 8px;
+}
+
+
+.login-box a {
+    display: block;
+    margin-top: 20px;
+}
+
+
+footer {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 60px;
+
+    padding: 50px 80px;
+    text-align: center;
+
+    border-top: 1px solid;
+}
+
+
+/* Logo e descrição */
+footer > p:first-child,
+footer > p:nth-child(2) {
+    width: 200px;
+}
+
+
+/* Navegação */
+#navegadorFooter {
+    text-align: center;
+}
+
+
+#navegadorFooter ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+
+#navegadorFooter li {
+    margin: 10px 0;
+}
+
+
+
+/* Contato */
+#contato_footer {
+    text-align: center;
+}
+
+
+/* App e Software */
+#app_software_footer {
+    text-align: center;
+}
+
+
+/* Último texto (2026 YasLo) */
+footer > p:last-child {
+    width: 100%;
+    margin-top: 30px;
+    padding-top: 20px;
+
+    border-top: 1px solid;
+}
