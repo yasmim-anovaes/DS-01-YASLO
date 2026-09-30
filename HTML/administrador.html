@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Painel Administrativo - YasLo</title>
+    <link rel="stylesheet" href="../CSS/style.css">
+</head>
+<body class="admin-bg">
+
+    <header class="admin-header">
+        <div class="logo">YasLo <span class="badge-adm">Admin</span></div>
+        <div class="user-admin-info">
+            <p>Olá, <strong>Administrador</strong></p>
+            <a href="login.html" class="btn-logout">Sair</a>
+        </div>
+    </header>
+
+    <div class="admin-container">
+
+        <!-- Menu lateral -->
+        <aside class="menu-admin">
+            <h2>Menu</h2>
+            <ul>
+                <li class="active">Dashboard</li>
+                <li>Usuários</li>
+                <li>Financeiro</li>
+                <li>Relatórios</li>
+                <li>Configurações</li>
+            </ul>
+        </aside>
+
+        <!-- Área principal -->
+        <main class="painel-admin">
+            <div class="admin-top-bar">
+                <h2>Gerenciamento de Usuários</h2>
+                <button class="btn btn-primary">+ Novo Usuário</button>
+            </div>
+
+            <div class="table-container">
+                <table class="assets-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Nome</th>
+                            <th>Email</th>
+                            <th>Tipo</th>
+                            <th>Ações</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>#1</td>
+                            <td><strong>João Silva</strong></td>
+                            <td>joao@email.com</td>
+                            <td><span class="badge badge-rf">Usuário</span></td>
+                            <td>
+                                <div class="action-buttons">
+                                    <button class="btn-table btn-view">Visualizar</button>
+                                    <button class="btn-table btn-edit">Editar</button>
+                                    <button class="btn-table btn-delete">Excluir</button>
+                                </div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </main>
+
+    </div>
+
+</body>
+</html>

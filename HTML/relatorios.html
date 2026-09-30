@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>YasLo - Relatórios Claros</title>
+    <link rel="stylesheet" href="../CSS/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body class="admin-bg">
+
+    <header class="main-header">
+        <div class="logo">YasLo!</div>
+        <nav>
+            <ul class="nav-links">
+                <li><a href="index.html">Início</a></li>
+                <li><a href="investimentos.html">Investimentos</a></li>
+                <li><a href="gastos.html">Gastos</a></li>
+                <li><a href="relatorios.html" style="color: var(--primary); font-weight: 700;">Relatórios</a></li>
+            </ul>
+        </nav>
+        <div class="header-direita">
+            <a href="login.html" class="btn btn-outline">Sair</a>
+        </div>
+    </header>
+
+    <main class="section-container" style="max-width: 1100px;">
+        
+        <div class="admin-top-bar" style="margin-top: 20px;">
+            <div>
+                <h1>Relatórios & Insights</h1>
+                <p style="color: var(--text-muted);">Visão consolidada do seu fluxo de caixa e evolução financeira.</p>
+            </div>
+            <button class="btn btn-primary">📥 Baixar Relatório (PDF)</button>
+        </div>
+
+        <!-- CARDS DE RESUMO DO MÊS -->
+        <div class="cards-grid">
+            <div class="card-info">
+                <span style="font-size: 0.85rem; color: var(--text-muted);">Total Recebido (Entradas)</span>
+                <h2 style="font-size: 1.8rem; color: var(--success); margin: 8px 0;">R$ 8.500,00</h2>
+                <span style="color: var(--success); font-weight: 700; font-size: 0.85rem;">Salário + Extra</span>
+            </div>
+            <div class="card-info">
+                <span style="font-size: 0.85rem; color: var(--text-muted);">Total Gasto (Saídas)</span>
+                <h2 style="font-size: 1.8rem; color: var(--danger); margin: 8px 0;">R$ 3.420,00</h2>
+                <span style="color: var(--text-muted); font-size: 0.85rem;">Despesas Fixas e Variáveis</span>
+            </div>
+            <div class="card-info">
+                <span style="font-size: 0.85rem; color: var(--text-muted);">Taxa de Poupança</span>
+                <h2 style="font-size: 1.8rem; color: var(--primary); margin: 8px 0;">59,7%</h2>
+                <span style="color: var(--success); font-weight: 700; font-size: 0.85rem;">▲ Excelente desempenho</span>
+            </div>
+        </div>
+
+        <!-- GRÁFICO COMPARATIVO (ENTRADAS VS SAÍDAS) -->
+        <div class="card-info margin-top">
+            <h3>Comparativo Semestral (Entradas x Saídas)</h3>
+            <div style="max-height: 280px; display: flex; justify-content: center; padding: 10px 0;">
+                <canvas id="graficoRelatorio"></canvas>
+            </div>
+        </div>
+
+        <!-- INSIGHTS INTELIGENTES -->
+        <div class="margin-top">
+            <h3>Insights Automáticos do YasLo</h3>
+            <div class="cards-grid" style="margin-top: 16px;">
+                <div class="card-info" style="border-left: 4px solid var(--success);">
+                    <h4>💡 Economia em Alimentação</h4>
+                    <p style="font-size: 0.9rem; color: var(--text-muted); margin-top: 6px;">Você reduziu os gastos com delivery em 15% em relação ao mês anterior.</p>
+                </div>
+                <div class="card-info" style="border-left: 4px solid var(--primary);">
+                    <h4>🎯 Meta de Aporte Alcançada</h4>
+                    <p style="font-size: 0.9rem; color: var(--text-muted); margin-top: 6px;">Você investiu mais de 20% da sua renda bruta este mês. Parabéns!</p>
+                </div>
+                <div class="card-info" style="border-left: 4px solid #d97706;">
+                    <h4>⚠️ Atenção ao Lazer</h4>
+                    <p style="font-size: 0.9rem; color: var(--text-muted); margin-top: 6px;">Seus gastos com entretenimento atingiram 85% do limite estipulado.</p>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <script>
+        const ctx = document.getElementById('graficoRelatorio').getContext('2d');
+        new Chart(ctx, {
+            type: 'line',
+            data: {
+                labels: ['Março', 'Abril', 'Maio', 'Junho', 'Julho', 'Agosto'],
+                datasets: [
+                    {
+                        label: 'Entradas (R$)',
+                        data: [8000, 8000, 8200, 8000, 8500, 8500],
+                        borderColor: '#16a34a',
+                        backgroundColor: 'rgba(22, 163, 74, 0.1)',
+                        fill: true,
+                        tension: 0.3
+                    },
+                    {
+                        label: 'Saídas (R$)',
+                        data: [4100, 3900, 4300, 3600, 3800, 3420],
+                        borderColor: '#dc2626',
+                        backgroundColor: 'rgba(220, 38, 38, 0.1)',
+                        fill: true,
+                        tension: 0.3
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { position: 'bottom' }
+                }
+            }
+        });
+    </script>
+</body>
+</html>

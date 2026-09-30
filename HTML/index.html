@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>YasLo - Finanças Inteligentes</title>
+    <link rel="stylesheet" href="../CSS/style.css">
+    <span id="usuarioNome"></span>
+</head>
+<body>
+
+    <!-- HEADER / NAVEGAÇÃO -->
+    <header class="main-header">
+        <div class="logo">YasLo!</div>
+        <nav id="navegadorPrincipal">
+            <ul class="nav-links">
+                <li><a href="#inicio">Início</a></li>
+                <li><a href="#sobreProjeto">Sobre</a></li>
+                <li><a href="#objetivo">Objetivo</a></li> 
+                <li><a href="#funcionalidades">Funcionalidades</a></li> 
+                <li><a href="#quemSomos">Quem Somos</a></li> 
+                <li><a href="#app_software">Download</a></li>
+                <li><a href="#contato">Contato</a></li>  
+            </ul>
+        </nav>
+        <div class="header-direita">
+            <a href="login.html" class="btn btn-outline">Entrar</a>
+            <a href="cadastro.html" class="btn btn-primary">Cadastrar</a>
+        </div>
+        <span id = 'usuarioNome'></span>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section id="inicio" class="hero-section text-center">
+        <span class="badge-novo">O App de Finanças #1 de 2026</span>
+        <h1>Gaste seu dinheiro com inteligência e segurança!</h1>
+        <p>Faça seus investimentos renderem mais, controle seus gastos diários em segundos e conquiste sua liberdade financeira com o YasLo.</p>
+        <div class="hero-buttons">
+            <a href="cadastro.html" class="btn btn-primary btn-hero">Começar Agora — É Grátis</a>
+            <a href="#funcionalidades" class="btn-link-hero">Ver Funcionalidades &rarr;</a>
+        </div>
+    </section>
+
+    <!-- SOBRE O PROJETO -->
+    <section id="sobreProjeto" class="section-container">
+        <div class="card-info">
+            <h2>Sobre o Projeto</h2>
+            <p>O YasLo nasce da necessidade de desmistificar o controle financeiro. Identificamos que a maioria das pessoas perde dinheiro por falta de acompanhamento claro. Nossa plataforma resolve isso unindo simplicidade e dados precisos em tempo real.</p>
+        </div>
+    </section>
+
+    <!-- OBJETIVO -->
+    <section id="objetivo" class="section-container">
+        <div class="card-info">
+            <h2>Objetivo</h2>
+            <p>Nosso objetivo é proporcionar total autonomia financeira para nossos usuários através de ferramentas visuais inteligentes, reduzindo em até 30% os gastos desnecessários no primeiro mês de uso.</p>
+        </div>
+    </section>
+
+
+<!-- FUNCIONALIDADES -->
+<section id="funcionalidades" class="features-section">
+    <h2>Funcionalidades</h2>
+    <p class="subtitulo-secao">Tudo o que você precisa em um só lugar</p>
+    
+    <div class="features-grid">
+        <!-- LINK 1: INVESTIMENTOS -->
+        <a href="investimento.html" class="feature-card feature-card-link">
+            <div class="icon">📈</div>
+            <h3>Investimentos</h3>
+            <p>Acompanhe ações, fundos imobiliários e renda fixa em tempo real com gráficos intuitivos.</p>
+        </a>
+
+        <!-- LINK 2: CONTROLE DE GASTOS -->
+        <a href="gastos.html" class="feature-card feature-card-link">
+            <div class="icon">💳</div>
+            <h3>Controle de Gastos</h3>
+            <p>Categorize suas despesas automaticamente e saiba exatamente para onde vai seu dinheiro.</p>
+        </a>
+        
+        <!-- LINK 3: RELATÓRIOS CLAROS -->
+        <a href="relatorios.html" class="feature-card feature-card-link">
+            <div class="icon">📊</div>
+            <h3>Relatórios Claros</h3>
+            <p>Sem planilhas complicadas. Receba relatórios visuais e diretos ao ponto toda semana.</p>
+        </a>
+    </div>
+</section>
+    <!-- QUEM SOMOS -->
+    <section id="quemSomos" class="section-container text-center">
+        <h2>Quem Somos</h2>
+        <p class="subtitulo-secao">Equipe responsável pelo desenvolvimento e evolução do YasLo.</p>
+        <div class="cards-grid">
+            <div class="card-info">
+                <div class="icon">💻</div>
+                <h3>Desenvolvimento & Design</h3>
+                <p>Equipe focada em performance e usabilidade intuitiva.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- DOWNLOAD APP -->
+    <section id="app_software" class="hero-section text-center margin-top">
+        <h2>Baixe o Aplicativo e Software</h2>
+        <p>Acesse suas finanças de qualquer lugar, a qualquer momento.</p>
+        <div class="hero-buttons">
+            <button class="btn btn-primary">📱 Baixar App Mobile</button>
+            <button class="btn btn-outline">💻 Baixar para Desktop</button>
+        </div>
+    </section>
+
+    <!-- CONTATO -->
+    <section id="contato" class="section-container">
+        <div class="card-info max-width-form">
+            <h2>Entre em Contato</h2>
+            <p class="subtitulo-secao">Dúvidas ou sugestões? Mande uma mensagem para nós.</p>
+            <form id="formContato" class="form-standard">
+                <input type="text" placeholder="Seu nome" required>
+                <input type="email" placeholder="Seu e-mail" required>
+                <textarea placeholder="Sua mensagem" rows="5" required></textarea>
+                <button id="Enviar" type="submit" class="btn btn-primary">Enviar Mensagem</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer-container">
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <div class="logo">YasLo!</div>
+                <p>Sua plataforma de gestão financeira completa.</p>
+            </div>
+            <div id="navegadorFooter">
+                <h3>Navegação</h3>
+                <ul>
+                    <li><a href="#inicio">Início</a></li>
+                    <li><a href="#sobreProjeto">Sobre</a></li>
+                    <li><a href="#objetivo">Objetivo</a></li> 
+                    <li><a href="#funcionalidades">Funcionalidades</a></li> 
+                </ul>
+            </div>
+            <div id="contato_footer">
+                <h3>Contato</h3>
+                <p>📧 suporte@yaslo.com.br</p>
+                <p>📞 (11) 4002-8922</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 YasLo. Todos os direitos reservados.</p>
+        </div>
+    </footer>
+<script src="../js/cadastro.js"></script>
+<script>document.addEventListener('DOMContentLoaded', () => {
+  const userNameSaved = localStorage.getItem('userName');
+  const usuarioNomeHeader = document.getElementById('usuarioNome');
+
+  if (usuarioNomeHeader && userNameSaved) {
+    usuarioNomeHeader.textContent = `Bem-vindo(a), ${userNameSaved}!`;
+  }
+});</script>
+</body>
+</html>

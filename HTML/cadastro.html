@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>YasLo - Cadastro</title>
+    <link rel="stylesheet" href="../CSS/style.css">
+</head>
+<body class="auth-body">
+
+    <main class="container-login">
+        <section class="login-box">
+            <div class="logo text-center margin-bottom">YasLo!</div>
+            <h1>Criar Conta</h1>
+
+            <div class="tipo-cadastro">
+                <label class="radio-label">
+                    <input type="radio" name="tipoUsuario" value="user" checked onchange="toggleAdmField(false)">
+                    Usuário
+                </label>
+                <label class="radio-label">
+                    <input type="radio" name="tipoUsuario" value="admin" onchange="toggleAdmField(true)">
+                    Administrador
+                </label>
+            </div>
+
+            <!-- Campo que aparece ao escolher ADM -->
+            <div id="verificacaoAdm" class="adm-verification-box" style="display:none;">
+                <h3>Verificação de Administrador</h3>
+                <input type="password" id="codigoAdm" placeholder="Código de verificação">
+            </div>
+
+            <!-- Formulário de cadastro com os IDs adicionados -->
+            <form id="formCadastro" class="form-standard">
+                <input type="text" id="nome" placeholder="Nome completo" required>
+                <input type="email" id="email" placeholder="E-mail" required>
+                <input type="password" id="senha" placeholder="Senha" required>
+                <input type="password" id="confirmarSenha" placeholder="Confirmar senha" required>
+
+                <button type="submit" class="btn btn-primary btn-full">Criar Conta</button>
+            </form>
+
+            <div class="auth-footer text-center">
+                <a href="login.html" class="link-secundario">Já tenho uma conta. Fazer Login</a>
+            </div>
+        </section>
+    </main>
+
+    
+
+    <script src="../js/cadastro.js"></script>
+</body>
+</html>

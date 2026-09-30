@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>YasLo - Controle de Gastos</title>
+    <link rel="stylesheet" href="../CSS/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body class="admin-bg">
+
+    <header class="main-header">
+        <div class="logo">YasLo!</div>
+        <nav>
+            <ul class="nav-links">
+                <li><a href="index.html">Início</a></li>
+                <li><a href="investimentos.html">Investimentos</a></li>
+                <li><a href="gastos.html" style="color: var(--primary); font-weight: 700;">Controle de Gastos</a></li>
+            </ul>
+        </nav>
+        <div class="header-direita">
+            <a href="login.html" class="btn btn-outline">Sair</a>
+        </div>
+    </header>
+
+    <main class="section-container" style="max-width: 1100px;">
+        
+        <div class="admin-top-bar" style="margin-top: 20px;">
+            <div>
+                <h1>Controle de Gastos</h1>
+                <p style="color: var(--text-muted);">Gerencie suas saídas mensais e controle seu orçamento.</p>
+            </div>
+            <button class="btn btn-primary">+ Adicionar Despesa</button>
+        </div>
+
+        <div class="cards-grid">
+            <div class="card-info">
+                <span style="font-size: 0.85rem; color: var(--text-muted);">Gastos no Mês</span>
+                <h2 style="font-size: 1.8rem; color: var(--danger); margin: 8px 0;">R$ 3.420,00</h2>
+                <span style="color: var(--danger); font-weight: 700; font-size: 0.85rem;">▲ 12% acima do orçamento</span>
+            </div>
+            <div class="card-info">
+                <span style="font-size: 0.85rem; color: var(--text-muted);">Limite Estipulado</span>
+                <h2 style="font-size: 1.8rem; color: var(--text-main); margin: 8px 0;">R$ 4.000,00</h2>
+                <span style="color: var(--success); font-weight: 700; font-size: 0.85rem;">R$ 580,00 restantes</span>
+            </div>
+            <div class="card-info">
+                <span style="font-size: 0.85rem; color: var(--text-muted);">Maior Categoria</span>
+                <h2 style="font-size: 1.8rem; color: var(--text-main); margin: 8px 0;">Alimentação</h2>
+                <span style="color: var(--text-muted); font-size: 0.85rem;">38% dos gastos totais</span>
+            </div>
+        </div>
+
+        <div class="card-info margin-top">
+            <h3>Gastos por Categoria</h3>
+            <div style="max-height: 260px; display: flex; justify-content: center; padding: 10px 0;">
+                <canvas id="graficoGastos"></canvas>
+            </div>
+        </div>
+
+        <div class="margin-top">
+            <h3>Últimas Transações</h3>
+            <div class="table-container" style="margin-top: 16px;">
+                <table class="assets-table">
+                    <thead>
+                        <tr>
+                            <th>Descrição</th>
+                            <th>Categoria</th>
+                            <th>Data</th>
+                            <th>Pagamento</th>
+                            <th>Valor</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Supermercado Super</strong></td>
+                            <td><span class="badge-rf" style="background: #fee2e2; color: #dc2626;">Alimentação</span></td>
+                            <td>16/08/2026</td>
+                            <td>Cartão de Crédito</td>
+                            <td style="color: var(--danger); font-weight: 700;">- R$ 450,20</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Academia Smart</strong></td>
+                            <td><span class="badge-rf" style="background: #fef3c7; color: #d97706;">Saúde</span></td>
+                            <td>10/08/2026</td>
+                            <td>Débito Automático</td>
+                            <td style="color: var(--danger); font-weight: 700;">- R$ 119,90</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Conta de Luz (Enel)</strong></td>
+                            <td><span class="badge-rf" style="background: #e0e7ff; color: #4338ca;">Moradia</span></td>
+                            <td>05/08/2026</td>
+                            <td>PIX</td>
+                            <td style="color: var(--danger); font-weight: 700;">- R$ 210,00</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+    </main>
+
+    <script>
+        const ctx = document.getElementById('graficoGastos').getContext('2d');
+        new Chart(ctx, {
+            type: 'bar',
+            data: {
+                labels: ['Alimentação', 'Moradia', 'Transporte', 'Lazer', 'Saúde'],
+                datasets: [{
+                    label: 'Valor (R$)',
+                    data: [1300, 950, 420, 350, 400],
+                    backgroundColor: ['#dc2626', '#004aad', '#d97706', '#16a34a', '#4338ca'],
+                    borderWidth: 1
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { display: false }
+                }
+            }
+        });
+    </script>
+</body>
+</html>
