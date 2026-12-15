@@ -13,9 +13,11 @@
             <div class="logo text-center margin-bottom">YasLo!</div>
             <h1>Entrar</h1>
 
-            <form class="form-standard">
-                <input type="email" placeholder="E-mail" required>
-                <input type="password" placeholder="Senha" required>
+            <!-- 1. Adicionado o id="formLogin" -->
+            <form id="formLogin" class="form-standard">
+                <!-- 2. Adicionados id="email" e id="senha" -->
+                <input type="email" id="email" placeholder="E-mail" required>
+                <input type="password" id="senha" placeholder="Senha" required>
 
                 <button type="submit" class="btn btn-primary btn-full">Entrar</button>
             </form>
@@ -27,5 +29,7 @@
         </section>
     </main>
 
+    <!-- 3. Corrigido para apontar para o login.js -->
+    <script src="../js/login.js"></script>
 </body>
 </html>

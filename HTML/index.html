@@ -5,100 +5,229 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>YasLo - Finanças Inteligentes</title>
     <link rel="stylesheet" href="../CSS/style.css">
-    <span id="usuarioNome"></span>
 </head>
+ 
 <body>
-
-    <!-- HEADER / NAVEGAÇÃO -->
-    <header class="main-header">
-        <div class="logo">YasLo!</div>
-        <nav id="navegadorPrincipal">
-            <ul class="nav-links">
-                <li><a href="#inicio">Início</a></li>
-                <li><a href="#sobreProjeto">Sobre</a></li>
-                <li><a href="#objetivo">Objetivo</a></li> 
-                <li><a href="#funcionalidades">Funcionalidades</a></li> 
-                <li><a href="#quemSomos">Quem Somos</a></li> 
-                <li><a href="#app_software">Download</a></li>
-                <li><a href="#contato">Contato</a></li>  
-            </ul>
-        </nav>
-        <div class="header-direita">
+ 
+<header class="main-header">
+    <div class="logo">YasLo!</div>
+ 
+    <nav id="navegadorPrincipal">
+        <ul class="nav-links">
+            <li><a href="#inicio">Início</a></li>
+            <li><a href="#sobre">Sobre</a></li>
+            <li><a href="#objetivo">Objetivo</a></li>
+            <li><a href="#funcionalidades">Funcionalidades</a></li>
+            <li><a href="#quemSomos">Quem Somos</a></li>
+            <li><a href="#app_software">Download</a></li>
+            <li><a href="#contato">Contato</a></li>
+        </ul>
+    </nav>
+ 
+    <div class="header-direita">
+        <!-- Visitante -->
+        <div id="botoesVisitante" class="acoes-usuario">
             <a href="login.html" class="btn btn-outline">Entrar</a>
             <a href="cadastro.html" class="btn btn-primary">Cadastrar</a>
         </div>
-        <span id = 'usuarioNome'></span>
-    </header>
-
+ 
+        <!-- Usuário autenticado -->
+        <div id="areaUsuario" class="acoes-usuario" hidden>
+            <span id="usuarioNome"></span>
+            <button id="btnPerfil" class="btn-perfil" type="button" aria-label="Abrir meu perfil">
+                <span id="avatarUsuario">U</span>
+            </button>
+        </div>
+    </div>
+</header>
+ 
+<section class="video_banner">
+    <video autoplay muted loop playsinline>
+        <source src="../video/banner-yaslo.mp4" type="video/mp4">
+        Seu navegador não suporta vídeos.
+    </video>
+ 
+    <div class="video-overlay">
+        <h1 style="color: #e0f2fe; size: 10px;">YasLo!</h1>
+        <h2>Transforme sua relação com o dinheiro.</h2>
+        <p>Organize, acompanhe e conquiste seus objetivos financeiros com o YasLo!</p>
+    </div>
+ 
+    <div class="scroll-indicator">
+        <span>Role para conhecer o YasLo</span>
+        <span>↓</span>
+    </div>
+</section>
+ 
+<!-- Fundo escurecido -->
+<div id="overlayPerfil" class="overlay-perfil"></div>
+ 
+<!-- Painel lateral -->
+<aside id="painelPerfil" class="painel-perfil" aria-label="Minha conta" aria-hidden="true">
+    <div class="perfil-header">
+        <h2>Minha conta</h2>
+        <button id="fecharPerfil" type="button" aria-label="Fechar painel">&times;</button>
+    </div>
+ 
+    <div class="perfil-usuario">
+        <div class="perfil-avatar" id="perfilAvatar">U</div>
+        <h3 id="perfilNome">Usuário</h3>
+        <p id="perfilEmail">Carregando...</p>
+        <span id="perfilTipo">Conta pessoal</span>
+    </div>
+ 
+    <div class="perfil-conteudo">
+        <h4>Informações pessoais</h4>
+ 
+        <form id="formEditarPerfil">
+            <label for="editarNome">Nome completo</label>
+            <input id="editarNome" type="text" required>
+ 
+            <label for="editarEmail">E-mail</label>
+            <input id="editarEmail" type="email" required>
+ 
+            <button class="btn-salvar" type="submit">
+                Salvar alterações
+            </button>
+        </form>
+ 
+        <hr>
+ 
+        <h4>Segurança e conta</h4>
+ 
+        <!-- Formulário de Alterar Senha Integrado -->
+        <form id="changePasswordForm" style="margin-bottom: 15px;">
+            <label for="currentPassword">Senha Atual</label>
+            <input type="password" id="currentPassword" placeholder="Senha Atual" required style="width: 100%; padding: 8px; margin-bottom: 10px; border: 1px solid #ccc; border-radius: 4px;">
+            
+            <label for="newPassword">Nova Senha</label>
+            <input type="password" id="newPassword" placeholder="Nova Senha" required style="width: 100%; padding: 8px; margin-bottom: 10px; border: 1px solid #ccc; border-radius: 4px;">
+            
+            <button type="submit" class="perfil-opcao" style="background-color: #0284c7; color: white; border: none; cursor: pointer; width: 100%; padding: 10px; border-radius: 4px;">Alterar Senha</button>
+        </form>
+ 
+        <button id="btnLogout" class="perfil-opcao" type="button">
+            Sair da conta
+        </button>
+ 
+        <button id="btnExcluirConta" class="perfil-opcao perigo" type="button">
+            Excluir minha conta
+        </button>
+    </div>
+</aside>
+ 
     <!-- HERO SECTION -->
     <section id="inicio" class="hero-section text-center">
-        <span class="badge-novo">O App de Finanças #1 de 2026</span>
-        <h1>Gaste seu dinheiro com inteligência e segurança!</h1>
-        <p>Faça seus investimentos renderem mais, controle seus gastos diários em segundos e conquiste sua liberdade financeira com o YasLo.</p>
+        <h1>Controle seu dinheiro com inteligência e segurança!</h1>
+        <p>Assuma o controle do seu dinheiro! Organize suas finanças, acompanhe seus gastos e tome decisões mais inteligentes para conquistar uma vida financeira mais tranquila com o YasLo.</p>
         <div class="hero-buttons">
             <a href="cadastro.html" class="btn btn-primary btn-hero">Começar Agora — É Grátis</a>
             <a href="#funcionalidades" class="btn-link-hero">Ver Funcionalidades &rarr;</a>
         </div>
     </section>
-
-    <!-- SOBRE O PROJETO -->
-    <section id="sobreProjeto" class="section-container">
-        <div class="card-info">
-            <h2>Sobre o Projeto</h2>
-            <p>O YasLo nasce da necessidade de desmistificar o controle financeiro. Identificamos que a maioria das pessoas perde dinheiro por falta de acompanhamento claro. Nossa plataforma resolve isso unindo simplicidade e dados precisos em tempo real.</p>
-        </div>
-    </section>
-
-    <!-- OBJETIVO -->
-    <section id="objetivo" class="section-container">
-        <div class="card-info">
-            <h2>Objetivo</h2>
-            <p>Nosso objetivo é proporcionar total autonomia financeira para nossos usuários através de ferramentas visuais inteligentes, reduzindo em até 30% os gastos desnecessários no primeiro mês de uso.</p>
-        </div>
-    </section>
-
-
+ 
+        <div class="about-grid">
+                <div id="sobre" class="info-box">
+                    <h2>Sobre o Projeto</h2>
+                    <p>
+                        O YasLo nasce da necessidade de desmistificar o controle financeiro.
+                        Identificamos que a maioria das pessoas perde dinheiro por falta de
+                        acompanhamento claro. Nossa plataforma resolve isso unindo
+                        simplicidade e dados precisos em tempo real.
+                    </p>
+                </div>
+ 
+                <div id="objetivo" class="info-box">
+                    <h2>Objetivo</h2>
+                    <p>
+                        Nosso objetivo é facilitar a gestão financeira
+                        pessoal por meio de uma plataforma digital intuitiva
+                        e acessível, tornando o controle financeiro mais simples,
+                        prático e eficiente.
+                    </p>
+                </div>
+            </div>
+ 
 <!-- FUNCIONALIDADES -->
 <section id="funcionalidades" class="features-section">
     <h2>Funcionalidades</h2>
-    <p class="subtitulo-secao">Tudo o que você precisa em um só lugar</p>
-    
+    <p class="subtitulo-secao">
+        Tudo o que você precisa em um só lugar
+    </p>
+ 
     <div class="features-grid">
-        <!-- LINK 1: INVESTIMENTOS -->
-        <a href="investimento.html" class="feature-card feature-card-link">
-            <div class="icon">📈</div>
-            <h3>Investimentos</h3>
-            <p>Acompanhe ações, fundos imobiliários e renda fixa em tempo real com gráficos intuitivos.</p>
-        </a>
-
-        <!-- LINK 2: CONTROLE DE GASTOS -->
+        <!-- CONTROLE DE GASTOS -->
         <a href="gastos.html" class="feature-card feature-card-link">
-            <div class="icon">💳</div>
+            <div class="icon">
+                <img src="../imagens/gastos.jpg" alt="Ícone de controle de gastos">
+            </div>
             <h3>Controle de Gastos</h3>
-            <p>Categorize suas despesas automaticamente e saiba exatamente para onde vai seu dinheiro.</p>
+            <p>
+                O controle de gastos da YasLo tem como objetivo
+                permitir que os usuários registrem, categorizem
+                e acompanhem suas despesas.
+            </p>
         </a>
-        
-        <!-- LINK 3: RELATÓRIOS CLAROS -->
+ 
+        <!-- INVESTIMENTOS -->
+        <a href="investimento.html" class="feature-card feature-card-link">
+            <div class="icon">
+                <img src="../imagens/investimentos.jpn.png" alt="Ícone de investimentos">
+            </div>
+            <h3>Investimentos</h3>
+            <p>
+                O usuário pode registrar seus investimentos,
+                informar valores aplicados e acompanhar
+                a evolução da carteira.
+            </p>
+        </a>
+ 
+        <!-- RELATÓRIOS -->
         <a href="relatorios.html" class="feature-card feature-card-link">
-            <div class="icon">📊</div>
+            <div class="icon">
+                <img src="../imagens/relatorios.jpn.jpg" alt="Ícone de relatórios">
+            </div>
             <h3>Relatórios Claros</h3>
-            <p>Sem planilhas complicadas. Receba relatórios visuais e diretos ao ponto toda semana.</p>
+            <p>
+                Sem planilhas complicadas. Receba relatórios
+                visuais e diretos ao ponto.
+            </p>
         </a>
     </div>
 </section>
+ 
     <!-- QUEM SOMOS -->
     <section id="quemSomos" class="section-container text-center">
         <h2>Quem Somos</h2>
-        <p class="subtitulo-secao">Equipe responsável pelo desenvolvimento e evolução do YasLo.</p>
+        <p class="subtitulo-secao">Conheça as pessoas por trás do YasLo.</p>
         <div class="cards-grid">
-            <div class="card-info">
-                <div class="icon">💻</div>
-                <h3>Desenvolvimento & Design</h3>
-                <p>Equipe focada em performance e usabilidade intuitiva.</p>
-            </div>
+            <!-- INTEGRANTE 1 -->
+        <div class="integrante-card">
+            <img src="../Yasmim.jpg" alt="Foto do integrante 1" class="integrante-foto">
+            <h3>Yasmim</h3>
+            <p class="integrante-curso">
+                Técnico em Desenvolvimento de Sistemas
+            </p>
         </div>
+ 
+        <!-- INTEGRANTE 2 -->
+        <div class="integrante-card">
+            <img src="../Lorenzo.jpg" alt="Foto do integrante 2" class="integrante-foto">
+            <h3>Lorenzo</h3>
+            <p class="integrante-curso">
+                Técnico em Desenvolvimento de Sistemas
+            </p>
+        </div>
+    </div>
+ 
+    <p class="equipe-descricao">
+        Somos estudantes do curso Técnico em Desenvolvimento
+        de Sistemas do Senac Taboão da Serra. Criamos o YasLo
+        para unir tecnologia e educação financeira em uma
+        plataforma simples e acessível.
+    </p>
     </section>
-
+ 
     <!-- DOWNLOAD APP -->
     <section id="app_software" class="hero-section text-center margin-top">
         <h2>Baixe o Aplicativo e Software</h2>
@@ -108,7 +237,7 @@
             <button class="btn btn-outline">💻 Baixar para Desktop</button>
         </div>
     </section>
-
+ 
     <!-- CONTATO -->
     <section id="contato" class="section-container">
         <div class="card-info max-width-form">
@@ -122,7 +251,7 @@
             </form>
         </div>
     </section>
-
+ 
     <!-- FOOTER -->
     <footer class="footer-container">
         <div class="footer-grid">
@@ -134,29 +263,25 @@
                 <h3>Navegação</h3>
                 <ul>
                     <li><a href="#inicio">Início</a></li>
-                    <li><a href="#sobreProjeto">Sobre</a></li>
-                    <li><a href="#objetivo">Objetivo</a></li> 
-                    <li><a href="#funcionalidades">Funcionalidades</a></li> 
+                    <li><a href="#sobre">Sobre</a></li>
+                    <li><a href="#objetivo">Objetivo</a></li>
+                    <li><a href="#funcionalidades">Funcionalidades</a></li>
                 </ul>
             </div>
             <div id="contato_footer">
                 <h3>Contato</h3>
-                <p>📧 suporte@yaslo.com.br</p>
-                <p>📞 (11) 4002-8922</p>
+                <p>📧 yaslo.financas@gmail.com</p>
+                <p>📞 (11) 9 4456-6907</p>
+                <p>📞 (11) 9 9863-8819</p>
             </div>
         </div>
         <div class="footer-bottom">
             <p>&copy; 2026 YasLo. Todos os direitos reservados.</p>
         </div>
     </footer>
-<script src="../js/cadastro.js"></script>
-<script>document.addEventListener('DOMContentLoaded', () => {
-  const userNameSaved = localStorage.getItem('userName');
-  const usuarioNomeHeader = document.getElementById('usuarioNome');
-
-  if (usuarioNomeHeader && userNameSaved) {
-    usuarioNomeHeader.textContent = `Bem-vindo(a), ${userNameSaved}!`;
-  }
-});</script>
+ 
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<script src="../js/perfil.js"></script>
+<script src="../js/senha.js"></script>
 </body>
 </html>

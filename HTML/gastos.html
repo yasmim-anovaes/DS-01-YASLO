@@ -8,7 +8,7 @@
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 </head>
 <body class="admin-bg">
-
+ 
     <header class="main-header">
         <div class="logo">YasLo!</div>
         <nav>
@@ -19,12 +19,12 @@
             </ul>
         </nav>
         <div class="header-direita">
-            <a href="login.html" class="btn btn-outline">Sair</a>
+   
         </div>
     </header>
-
+ 
     <main class="section-container" style="max-width: 1100px;">
-        
+       
         <div class="admin-top-bar" style="margin-top: 20px;">
             <div>
                 <h1>Controle de Gastos</h1>
@@ -32,7 +32,7 @@
             </div>
             <button class="btn btn-primary">+ Adicionar Despesa</button>
         </div>
-
+ 
         <div class="cards-grid">
             <div class="card-info">
                 <span style="font-size: 0.85rem; color: var(--text-muted);">Gastos no Mês</span>
@@ -50,14 +50,14 @@
                 <span style="color: var(--text-muted); font-size: 0.85rem;">38% dos gastos totais</span>
             </div>
         </div>
-
+ 
         <div class="card-info margin-top">
             <h3>Gastos por Categoria</h3>
             <div style="max-height: 260px; display: flex; justify-content: center; padding: 10px 0;">
                 <canvas id="graficoGastos"></canvas>
             </div>
         </div>
-
+ 
         <div class="margin-top">
             <h3>Últimas Transações</h3>
             <div class="table-container" style="margin-top: 16px;">
@@ -97,9 +97,9 @@
                 </table>
             </div>
         </div>
-
+ 
     </main>
-
+ 
     <script>
         const ctx = document.getElementById('graficoGastos').getContext('2d');
         new Chart(ctx, {
@@ -124,3 +124,4 @@
     </script>
 </body>
 </html>
+ 

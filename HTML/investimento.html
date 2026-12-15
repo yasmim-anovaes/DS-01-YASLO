@@ -9,7 +9,7 @@
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 </head>
 <body class="admin-bg">
-
+ 
     <!-- HEADER / NAVEGAÇÃO -->
     <header class="main-header">
         <div class="logo">YasLo!</div>
@@ -24,9 +24,9 @@
             <a href="login.html" class="btn btn-outline">Sair</a>
         </div>
     </header>
-
+ 
     <main class="section-container" style="max-width: 1100px;">
-        
+       
         <!-- CABEÇALHO DA TELA -->
         <div class="admin-top-bar" style="margin-top: 20px;">
             <div>
@@ -35,7 +35,7 @@
             </div>
             <button class="btn btn-primary">+ Novo Aporte</button>
         </div>
-
+ 
         <!-- CARDS DE RESUMO -->
         <div class="cards-grid">
             <div class="card-info">
@@ -54,7 +54,7 @@
                 <span style="color: var(--text-muted); font-size: 0.85rem;">Últimos 30 dias</span>
             </div>
         </div>
-
+ 
         <!-- SEÇÃO DO GRÁFICO -->
         <div class="card-info margin-top">
             <h3>Alocação da Carteira</h3>
@@ -62,7 +62,7 @@
                 <canvas id="graficoInvestimentos"></canvas>
             </div>
         </div>
-
+ 
         <!-- TABELA DE EXEMPLES DE ATIVOS -->
         <div class="margin-top">
             <h3>Meus Ativos</h3>
@@ -110,9 +110,9 @@
                 </table>
             </div>
         </div>
-
+ 
     </main>
-
+ 
     <!-- SCRIPT DO GRÁFICO -->
     <script>
         const ctx = document.getElementById('graficoInvestimentos').getContext('2d');
@@ -137,3 +137,4 @@
     </script>
 </body>
 </html>
+ 

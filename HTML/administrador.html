@@ -6,68 +6,171 @@
     <title>Painel Administrativo - YasLo</title>
     <link rel="stylesheet" href="../CSS/style.css">
 </head>
+ 
 <body class="admin-bg">
-
+ 
     <header class="admin-header">
         <div class="logo">YasLo <span class="badge-adm">Admin</span></div>
+ 
         <div class="user-admin-info">
             <p>Olá, <strong>Administrador</strong></p>
-            <a href="login.html" class="btn-logout">Sair</a>
         </div>
     </header>
-
+ 
     <div class="admin-container">
-
+ 
         <!-- Menu lateral -->
         <aside class="menu-admin">
             <h2>Menu</h2>
             <ul>
-                <li class="active">Dashboard</li>
-                <li>Usuários</li>
-                <li>Financeiro</li>
-                <li>Relatórios</li>
-                <li>Configurações</li>
+                <li>
+                    <button class="menu-link active"
+                            data-aba="dashboard"
+                            type="button">
+                        Dashboard
+                    </button>
+                </li>
+ 
+                <li>
+                    <button class="menu-link"
+                            data-aba="usuarios"
+                            type="button">
+                        Usuários
+                    </button>
+                </li>
             </ul>
+ 
         </aside>
-
+ 
         <!-- Área principal -->
         <main class="painel-admin">
+ 
             <div class="admin-top-bar">
-                <h2>Gerenciamento de Usuários</h2>
-                <button class="btn btn-primary">+ Novo Usuário</button>
+                <h2></h2>
+ 
             </div>
-
-            <div class="table-container">
-                <table class="assets-table">
-                    <thead>
-                        <tr>
-                            <th>ID</th>
-                            <th>Nome</th>
-                            <th>Email</th>
-                            <th>Tipo</th>
-                            <th>Ações</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr>
-                            <td>#1</td>
-                            <td><strong>João Silva</strong></td>
-                            <td>joao@email.com</td>
-                            <td><span class="badge badge-rf">Usuário</span></td>
-                            <td>
-                                <div class="action-buttons">
-                                    <button class="btn-table btn-view">Visualizar</button>
-                                    <button class="btn-table btn-edit">Editar</button>
-                                    <button class="btn-table btn-delete">Excluir</button>
-                                </div>
-                            </td>
-                        </tr>
-                    </tbody>
-                </table>
-            </div>
+ 
+            <!-- DASHBOARD -->
+            <section id="dashboard" class="aba-admin ativa">
+                <div class="admin-top-bar">
+                    <div>
+                        <h2>Dashboard</h2>
+                        <p>Visão geral da plataforma YasLo.</p>
+                    </div>
+                </div>
+ 
+                <div class="admin-cards-grid">
+                    <div class="admin-resumo-card">
+                        <span>Total de usuários</span>
+                        <h3 id="totalUsuariosDashboard">—</h3>
+                        <p>Contas cadastradas</p>
+                    </div>
+ 
+                    <div class="admin-resumo-card">
+                        <span>Administradores</span>
+                        <h3 id="totalAdminsDashboard">—</h3>
+                        <p>Contas administrativas</p>
+                    </div>
+ 
+                    <div class="admin-resumo-card">
+                        <span>Usuários comuns</span>
+                        <h3 id="totalComunsDashboard">—</h3>
+                        <p>Contas pessoais</p>
+                    </div>
+                </div>
+            </section>
+ 
+                      <!-- USUÁRIOS -->
+            <section id="usuarios" class="aba-admin" hidden>
+ 
+                <div class="admin-top-bar">
+                    <div>
+                        <h2>Gerenciamento de Usuários</h2>
+                        <p>Visualize e gerencie as contas do YasLo.</p>
+                    </div>
+ 
+                    <button id="novoUsuario"
+                            class="btn btn-primary"
+                            type="button">
+                        + Novo Usuário
+                    </button>
+                </div>
+ 
+                <!-- RESUMO -->
+                <div class="admin-cards-grid">
+ 
+                    <div class="admin-resumo-card">
+                        <span>Total de usuários</span>
+                        <h3 id="totalUsuarios">—</h3>
+                        <p>Contas cadastradas</p>
+                    </div>
+ 
+                    <div class="admin-resumo-card">
+                        <span>Administradores</span>
+                        <h3 id="totalAdmins">—</h3>
+                        <p>Contas administrativas</p>
+                    </div>
+ 
+                    <div class="admin-resumo-card">
+                        <span>Usuários comuns</span>
+                        <h3 id="totalComuns">—</h3>
+                        <p>Contas pessoais</p>
+                    </div>
+ 
+                </div>
+ 
+                <!-- PESQUISA -->
+                <div class="admin-filtros">
+                    <input
+                        type="search"
+                        id="pesquisarUsuario"
+                        placeholder="Pesquisar por nome ou e-mail..."
+                        aria-label="Pesquisar usuários"
+                    >
+ 
+                    <select id="filtrarTipo" aria-label="Filtrar por tipo">
+                        <option value="todos">Todos os tipos</option>
+                        <option value="user">Usuários</option>
+                        <option value="admin">Administradores</option>
+                    </select>
+                </div>
+ 
+                <!-- TABELA -->
+                <div class="table-container">
+                    <table class="assets-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Nome</th>
+                                <th>E-mail</th>
+                                <th>Tipo</th>
+                                <th>Ações</th>
+                            </tr>
+                        </thead>
+ 
+                        <tbody id="tabelaUsuarios">
+                            <tr>
+                                <td colspan="5">
+                                    Carregando usuários...
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+ 
+                <p id="mensagemUsuarios"
+                   class="admin-mensagem"
+                   role="status">
+                </p>
+ 
+            </section>
         </main>
-
+ 
     </div>
-
+ 
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+   <script src="../js/admin.js"></script>
+ 
 </body>
 </html>
+ 
