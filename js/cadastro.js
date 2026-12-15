@@ -1,99 +1,104 @@
 const API_URL = 'http://localhost:3000';
 
+// Torna a função acessível para o evento onchange do HTML
+window.toggleAdmField = function (isAdmin) {
+    const boxAdm = document.getElementById('verificacaoAdm');
+    if (boxAdm) {
+        boxAdm.style.display = isAdmin ? 'block' : 'none';
+    }
+};
+
 document.addEventListener('DOMContentLoaded', () => {
+    const formCadastro = document.getElementById('formCadastro');
 
-  // --- LÓGICA DE CADASTRO ---
-  const formCadastro = document.getElementById('formCadastro') || document.querySelector('form');
-
-  if (formCadastro && window.location.pathname.includes('cadastro.html')) {
-    formCadastro.addEventListener('submit', async (e) => {
-      e.preventDefault();
-
-      const nameInput = formCadastro.querySelector('input[name="name"]') || formCadastro.querySelectorAll('input[type="text"]')[0];
-      const emailInput = formCadastro.querySelector('input[type="email"]');
-      const passwordInputs = formCadastro.querySelectorAll('input[type="password"]');
-      const radioRole = document.querySelector('input[name="tipoUsuario"]:checked');
-      const adminCodeInput = document.getElementById('codigoAdm');
-
-      const name = nameInput ? nameInput.value.trim() : '';
-      const email = emailInput ? emailInput.value.trim() : '';
-      const password = passwordInputs.length > 0 ? passwordInputs[0].value.trim() : '';
-
-      if (!name || !email || !password) {
-        alert('Por favor, preencha todos os campos obrigatórios (Nome, E-mail e Senha).');
+    if (!formCadastro) {
+        console.error('Formulário com id "formCadastro" não foi encontrado no HTML.');
         return;
-      }
+    }
 
-      const payload = {
-        name,
-        email,
-        password,
-        role: radioRole && radioRole.value === 'adm' ? 'admin' : 'user',
-        adminCode: adminCodeInput ? adminCodeInput.value.trim() : ''
-      };
+    formCadastro.addEventListener('submit', async (e) => {
+        // Evita que a página recarregue ao submeter
+        e.preventDefault();
 
-      try {
-        const response = await fetch(`${API_URL}/auth/register`, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(payload)
-        });
+        const name = document.getElementById('nome').value.trim();
+        const email = document.getElementById('email').value.trim();
+        const password = document.getElementById('senha').value;
+        const confirmarSenha = document.getElementById('confirmarSenha').value;
 
-        const data = await response.json();
+        // Identifica qual radio button foi selecionado
+        const tipoUsuarioInput = document.querySelector('input[name="tipoUsuario"]:checked');
+        const role = tipoUsuarioInput ? tipoUsuarioInput.value : 'user';
+        const codigoAdm = document.getElementById('codigoAdm') ? document.getElementById('codigoAdm').value.trim() : '';
 
-        if (!response.ok) {
-          alert(`Erro do Servidor (${response.status}): ${data.details || data.error || 'Falha no cadastro.'}`);
-          return;
+            // 1. Validação de Senha
+            if (password !== confirmarSenha) {
+                Swal.fire({
+                    icon: 'warning',
+                    title: 'Senhas divergentes',
+                    text: 'As senhas digitadas não coincidem. Por favor, verifique.',
+                    confirmButtonColor: '#004aad'
+                });
+                return;
+            }
+
+        // 2. Validação do Código de Verificação do Administrador
+        if (role === 'admin' && codigoAdm !== 'ADM123') {
+            alert('Código de verificação de administrador incorreto!');
+            return;
         }
 
-        alert('Cadastro efetuado com sucesso!');
-        window.location.href = 'login.html';
-      } catch (err) {
-        alert('Não foi possível conectar ao servidor.');
-      }
-    }); // Fechamento correto do addEventListener
-  } // Fechamento correto do if(formCadastro)
+        try {
 
-  // --- LÓGICA DE LOGIN ---
-  const formLogin = document.getElementById('formLogin');
+            // Exibe indicador de carregamento enquanto envia os dados
+            Swal.fire({
+                title: 'Criando conta...',
+                text: 'Aguarde um momento.',
+                allowOutsideClick: false,
+                didOpen: () => {
+                    Swal.showLoading();
+                }
+            });
 
-  if (formLogin && window.location.pathname.includes('login.html')) {
-    formLogin.addEventListener('submit', async (e) => {
-      e.preventDefault();
+            // 3. Chamada para a rota /auth/register configurada no server.js
+            const response = await fetch(`${API_URL}/auth/register`, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({ name, email, password, role })
+            });
 
-      const emailInput = formLogin.querySelector('input[type="email"]');
-      const passwordInput = formLogin.querySelector('input[type="password"]');
+            const data = await response.json();
 
-      const payload = {
-        email: emailInput ? emailInput.value.trim() : '',
-        password: passwordInput ? passwordInput.value.trim() : ''
-      };
+            if (!response.ok) {
+                Swal.fire({
+                    icon: 'error',
+                    title: 'Falha no cadastro',
+                    text: data.error || 'Não foi possível concluir o cadastro.',
+                    confirmButtonColor: '#004aad'
+                });
+                return;
+            }
 
-      try {
-        const response = await fetch(`${API_URL}/auth/login`, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(payload)
-        });
+            Swal.fire({
+                icon: 'success',
+                title: 'Conta criada com sucesso!',
+                text: 'Você já pode fazer login na plataforma YasLo.',
+                confirmButtonColor: '#004aad',
+                timer: 2500,
+                showConfirmButton: false
+            }).then(() => {
+                window.location.href = 'login.html';
+            });
 
-        const data = await response.json();
-
-        if (!response.ok) {
-          alert(`Erro: ${data.error || 'Login inválido.'}`);
-          return;
+        } catch (error) {
+            console.error('Erro ao conectar com o backend:', error);
+            Swal.fire({
+                icon: 'error',
+                title: 'Erro de conexão',
+                text: 'Não foi possível conectar ao servidor. Verifique se o backend Node.js está rodando.',
+                confirmButtonColor: '#004aad'
+            })
         }
-
-        localStorage.setItem('token', data.token);
-        if (data.user && data.user.name) {
-          localStorage.setItem('userName', data.user.name);
-        }
-
-        alert('Login realizado com sucesso!');
-        window.location.href = 'index.html';
-      } catch (error) {
-        alert('Erro de conexão com o servidor de login.');
-      }
     });
-  }
-
 });
