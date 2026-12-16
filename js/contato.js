@@ -15,8 +15,8 @@ document.addEventListener('DOMContentLoaded', () => {
             btnEnviar.innerText = 'Enviando...';
 
             try {
-                // Envia a requisição para a  rota do Node.js
-                const response = await fetch('http://localhost:3000/api/enviar-email', {
+                // Envia a requisição para a rota do Node.js no Render
+                const response = await fetch('https://ds-01-yaslo.onrender.com/api/enviar-email', {
                     method: 'POST',
                     headers: {
                         'Content-Type': 'application/json'
