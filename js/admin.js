@@ -171,14 +171,18 @@ document.addEventListener('DOMContentLoaded', () => {
     const btnSairAdmin = document.getElementById('sairAdmin');
     if (btnSairAdmin) {
         btnSairAdmin.addEventListener('click', () => {
+            sessionStorage.removeItem('adminLogado');
             localStorage.removeItem('token');
             localStorage.removeItem('userName');
+            localStorage.removeItem('usuarioLogado');
+            localStorage.removeItem('userRole');
             window.location.href = 'login.html';
         });
     }
 
     async function carregarUsuarios() {
         const token = localStorage.getItem('token');
+        const isLocalAdmin = token === 'admin-local-token';
 
         if (!token) {
             window.location.href = 'login.html';
@@ -196,22 +200,32 @@ document.addEventListener('DOMContentLoaded', () => {
                 }
             });
 
-            // Se o servidor respondeu com erro (ex: 401, 403, 500), pegamos o detalhe do JSON se houver
             if (!resposta.ok) {
                 const errorData = await resposta.json().catch(() => ({}));
                 throw new Error(`Erro ${resposta.status}: ${errorData.error || resposta.statusText}`);
             }
 
-            usuarios = await resposta.json(); 
+            usuarios = await resposta.json();
 
-            if (mensagem) mensagem.textContent = ''; 
-            atualizarResumo();       
-            renderizarUsuarios();    
+            if (mensagem) mensagem.textContent = '';
+            atualizarResumo();
+            renderizarUsuarios();
 
         } catch (erro) {
-            // ISSO VAI MOSTRAR O ERRO REAL NO CONSOLE DO NAVEGADOR
             console.error('DETALHE DO ERRO NO FETCH:', erro.message);
-            
+
+            // Se entrou pelo atalho local adm@1234.com / 1234, carrega dados locais de demonstração
+            if (isLocalAdmin) {
+                usuarios = [
+                    { id: 1, name: 'Administrador', email: 'adm@1234.com', role: 'admin' },
+                    { id: 2, name: 'Usuário Exemplo', email: 'usuario@yaslo.com', role: 'user' }
+                ];
+                if (mensagem) mensagem.textContent = 'Modo demonstração local (sem token do servidor).';
+                atualizarResumo();
+                renderizarUsuarios();
+                return;
+            }
+
             if (mensagem) mensagem.textContent = 'Não foi possível carregar os usuários.';
             if (tabela) {
                 tabela.innerHTML = `

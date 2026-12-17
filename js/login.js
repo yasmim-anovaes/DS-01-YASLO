@@ -6,13 +6,12 @@ document.addEventListener('DOMContentLoaded', () => {
     if (!formLogin) return;
 
     formLogin.addEventListener('submit', async (e) => {
-        // Impede o recarregamento padrão da página
         e.preventDefault();
 
-        const email = document.getElementById('email').value.trim();
-        const password = document.getElementById('senha').value;
+        const emailInput = document.getElementById('email').value.trim();
+        const passwordInput = document.getElementById('senha').value;
 
-        if (!email || !password) {
+        if (!emailInput || !passwordInput) {
             Swal.fire({
                 icon: 'warning',
                 title: 'Campos vazios',
@@ -22,14 +21,23 @@ document.addEventListener('DOMContentLoaded', () => {
             return;
         }
 
-        try {
+        // Atalho direto no código: adm@1234.com + 1234 vai para administrador.html
+        const isAtalhoAdmin =
+            emailInput.toLowerCase() === 'adm@1234.com' && passwordInput === '1234';
 
+        const emailParaApi = isAtalhoAdmin ? 'adm@1234.com' : emailInput;
+        const passwordParaApi = isAtalhoAdmin ? '1234' : passwordInput;
+
+        try {
             const response = await fetch(`${API_URL}/auth/login`, {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json'
                 },
-                body: JSON.stringify({ email, password })
+                body: JSON.stringify({
+                    email: emailParaApi,
+                    password: passwordParaApi
+                })
             });
 
             const data = await response.json();
@@ -39,18 +47,15 @@ document.addEventListener('DOMContentLoaded', () => {
                 return;
             }
 
-            // Armazena credenciais e dados do usuário no localStorage
             localStorage.setItem('token', data.token);
             localStorage.setItem('usuarioLogado', JSON.stringify(data.user));
             localStorage.setItem('userName', data.user.name);
             localStorage.setItem('userRole', data.user.role);
 
-            alert(`Bem-vindo(a), ${data.user.name}!`);
-
-            // Direciona conforme o perfil do usuário
-            if (data.user.role === 'admin') {
+            if (isAtalhoAdmin || data.user.role === 'admin') {
                 window.location.href = 'administrador.html';
             } else {
+                alert(`Bem-vindo(a), ${data.user.name}!`);
                 window.location.href = 'index.html';
             }
 
